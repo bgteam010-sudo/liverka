@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liverka — Liver Health</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #166534;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: #16a34a; }
+    .nav-cta {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #15803d; }
+
+    /* SECTIONS */
+    section { padding: 72px 24px; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      text-align: center;
+      padding: 96px 24px 80px;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      border: 1px solid #bbf7d0;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      color: #14532d;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: #16a34a; }
+    .hero p {
+      font-size: 18px;
+      color: #166534;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #15803d; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .hero-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #4ade80;
+      font-weight: 500;
+    }
+
+    /* SOCIAL PROOF BAR */
+    .proof-bar {
+      background: #166534;
+      color: #bbf7d0;
+      text-align: center;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .proof-bar span { color: #4ade80; font-weight: 700; }
+
+    /* PROBLEM SECTION */
+    .problem {
+      background: #fafaf9;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .section-label {
+      display: inline-block;
+      background: #fef9c3;
+      color: #854d0e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .problem h2 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .problem p {
+      font-size: 17px;
+      color: #4b5563;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .problem p strong { color: #991b1b; }
+
+    /* SYMPTOMS GRID */
+    .symptoms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+    .symptom-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+    .symptom-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .symptom-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .symptom-card p {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* SOLUTION SECTION */
+    .solution { text-align: center; background: #fff; }
+    .solution h2 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+    .solution > p {
+      font-size: 16px;
+      color: #6b7280;
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .product-card.featured {
+      border: 2px solid #16a34a;
+    }
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin: 0 auto 16px;
+    }
+    .product-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+    }
+    .product-card .subtitle {
+      font-size: 13px;
+      color: #16a34a;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .product-card .detail {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+    .btn-outline {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: #16a34a;
+      border: 2px solid #16a34a;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: #16a34a; color: #fff; }
+
+    /* OFFER SECTION */
+    .offer {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      text-align: center;
+      color: #fff;
+    }
+    .offer h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .offer > p {
+      font-size: 16px;
+      color: #86efac;
+      margin-bottom: 32px;
+    }
+    .price-block {
+      margin-bottom: 32px;
+    }
+    .price-current {
+      font-size: 48px;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      line-height: 1;
+    }
+    .price-original {
+      font-size: 18px;
+      text-decoration: line-through;
+      color: #86efac;
+      margin-right: 12px;
+    }
+    .price-save {
+      display: inline-block;
+      background: #fbbf24;
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .offer .btn-primary {
+      background: #fff;
+      color: #166534;
+      font-size: 18px;
+      padding: 18px 48px;
+    }
+    .offer .btn-primary:hover { background: #f0fdf4; }
+    .guarantee {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #86efac;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { background: #fafaf9; text-align: center; }
+    .testimonials h2 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+    .testimonials > p {
+      font-size: 16px;
+      color: #6b7280;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: left;
+    }
+    .stars {
+      color: #f59e0b;
+      font-size: 16px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    .testi-card p {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    .testi-loc {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      text-align: center;
+      background: #fff;
+      padding: 96px 24px;
+    }
+    .final-cta h2 {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .final-cta p {
+      font-size: 17px;
+      color: #6b7280;
+      margin-bottom: 36px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    /* QUIZ MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+    .modal p { font-size: 14px; color: #6b7280; margin-bottom: 28px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .quiz-option {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15px;
+      color: #1a1a1a;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+    .quiz-option.selected { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .quiz-progress {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #16a34a;
+      border-radius: 999px;
+      transition: width 0.4s;
+    }
+    .score-result { display: none; }
+    .score-result.show { display: block; }
+    .score-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #dcfce7;
+      border: 4px solid #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      flex-direction: column;
+    }
+    .score-num {
+      font-size: 30px;
+      font-weight: 800;
+      color: #166534;
+      line-height: 1;
+    }
+    .score-label { font-size: 11px; color: #4ade80; font-weight: 600; }
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #9ca3af;
+      cursor: pointer;
+      float: right;
+      margin-top: -10px;
+      margin-right: -10px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Liver<span>ka</span></div>
+    <button class="nav-cta" onclick="openQuiz()">Check Liver Score</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Liver Health Assessment</div>
+    <h1>Eating less but still<br><span>not losing weight?</span></h1>
+    <p>Your liver controls fat burning, digestion, energy & metabolism. Fix your liver → everything starts improving.</p>
+    <button class="btn-primary" onclick="openQuiz()">Check Your Liver Score (30 sec)</button>
+    <p class="hero-note">✓ 100,000+ people have already checked their liver health</p>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <div class="proof-bar">
+    Trusted by <span>2.5L+ followers</span> &nbsp;•&nbsp; <span>Millions of views</span> &nbsp;•&nbsp; <span>Proven system</span>
+  </div>
+
+  <!-- PROBLEM SECTION -->
+  <section class="problem">
+    <div class="section-label">The Real Problem</div>
+    <h2>The real problem is not your diet</h2>
+    <p>You try eating less. You try walking more. You try different diets. But nothing works consistently — because the root problem is often your liver: <strong>slow, overloaded, and unable to function properly.</strong></p>
+
+    <div class="symptoms-grid">
+      <div class="symptom-card">
+        <div class="symptom-icon">😴</div>
+        <h4>Always tired</h4>
+        <p>Low energy even after 8 hours of sleep</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-icon">🫃</div>
+        <h4>Bloating & gas</h4>
+        <p>Feeling heavy and bloated after meals</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-icon">⚖️</div>
+        <h4>Stubborn weight</h4>
+        <p>Diet and exercise not giving results</p>
+      </div>
+      <div class="symptom-card">
+        <div class="symptom-icon">🧠</div>
+        <h4>Brain fog</h4>
+        <p>Difficulty focusing and poor memory</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION SECTION -->
+  <section class="solution">
+    <div class="section-label">The Solution</div>
+    <h2>The Liverka 3-step recovery system</h2>
+    <p>Designed to cleanse, repair, and deeply restore your liver function using a structured approach.</p>
+
+    <div class="cards-grid">
+      <div class="product-card">
+        <div class="step-num">1</div>
+        <h3>Liver Detox</h3>
+        <p class="subtitle">Cleanse & Reset</p>
+        <p class="detail">Flush toxins, reduce load, activate metabolism</p>
+        <button class="btn-outline" onclick="alert('Liver Detox — Coming Soon!')">Buy Now</button>
+      </div>
+      <div class="product-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="step-num">2</div>
+        <h3>Liver Strength</h3>
+        <p class="subtitle">Repair & Build</p>
+        <p class="detail">Support liver cells, improve digestion & energy</p>
+        <button class="btn-outline" onclick="alert('Liver Strength — Coming Soon!')">Buy Now</button>
+      </div>
+      <div class="product-card">
+        <div class="step-num">3</div>
+        <h3>Liver Advanced</h3>
+        <p class="subtitle">Deep Recovery</p>
+        <p class="detail">Regenerate, restore & optimize liver function</p>
+        <button class="btn-outline" onclick="alert('Liver Advanced — Coming Soon!')">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER SECTION -->
+  <section class="offer">
+    <div class="section-label" style="background:#fbbf24; color:#78350f; border:none;">Best Value</div>
+    <h2>Complete liver recovery kit</h2>
+    <p>Follow the full system for maximum results</p>
+    <div class="price-block">
+      <span class="price-current">₹2,999</span>
+      <div style="margin-top:8px;">
+        <span class="price-original">₹4,999</span>
+        <span class="price-save">Save 40%</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="alert('Complete Kit — Coming Soon!')">Get Full Recovery Kit</button>
+    <p class="guarantee">✓ Free delivery &nbsp;•&nbsp; ✓ 30-day return policy</p>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-label">Real Results</div>
+    <h2>Real results people are experiencing</h2>
+    <p>Better digestion, more energy, reduced bloating, and visible fat loss when the liver starts functioning properly.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Lost 6 kgs in 8 weeks. My digestion has completely changed. I feel like a new person."</p>
+        <div class="testi-author">
+          <div class="avatar">PM</div>
+          <div>
+            <div class="testi-name">Priya M.</div>
+            <div class="testi-loc">Pune, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Energy levels are back. No more afternoon crashes. Finally something that actually works!"</p>
+        <div class="testi-author">
+          <div class="avatar">RS</div>
+          <div>
+            <div class="testi-name">Rahul S.</div>
+            <div class="testi-loc">Mumbai, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Bloating is completely gone. I feel lighter every single day. Highly recommend this!"</p>
+        <div class="testi-author">
+          <div class="avatar">SK</div>
+          <div>
+            <div class="testi-name">Sneha K.</div>
+            <div class="testi-loc">Delhi, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <h2>Don't ignore your liver any longer</h2>
+    <p>The longer you delay, the harder it becomes to fix.</p>
+    <button class="btn-primary" onclick="openQuiz()">Start Your Liver Recovery Today</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="margin-bottom:6px;">© 2024 Liverka. All rights reserved.</p>
+    <p>This is not a medical diagnosis, treatment, or cure. This assessment is for awareness purposes only. Please consult a doctor for medical advice.</p>
+  </footer>
+
+  <!-- QUIZ MODAL -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal">
+      <button class="btn-close" onclick="closeQuiz()">✕</button>
+      <div id="quizContent">
+        <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+        <h3 id="quizQuestion">How often do you feel tired or low on energy?</h3>
+        <p id="quizSubtitle">Select the option that best describes you</p>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      <div class="score-result" id="scoreResult">
+        <h3 style="margin-bottom:8px;">Your liver score</h3>
+        <p style="margin-bottom:20px;">Based on your answers</p>
+        <div class="score-circle">
+          <span class="score-num" id="scoreNum">--</span>
+          <span class="score-label">/ 100</span>
+        </div>
+        <p id="scoreMessage" style="margin-bottom:24px; font-size:15px; color:#374151;"></p>
+        <button class="btn-primary" style="width:100%; display:block; text-align:center;" onclick="closeQuiz()">View Recovery Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "How often do you feel tired or low on energy?",
+        opts: ["Rarely — I feel energetic most days", "Sometimes — occasional fatigue", "Often — tired most of the time", "Always — exhausted even after sleep"],
+        scores: [0, 1, 2, 3]
+      },
+      {
+        q: "Do you experience bloating or digestive discomfort?",
+        opts: ["No bloating at all", "Mild bloating occasionally", "Frequent bloating after meals", "Constant bloating and discomfort"],
+        scores: [0, 1, 2, 3]
+      },
+      {
+        q: "How is your weight management going?",
+        opts: ["I maintain my weight easily", "Slight difficulty losing weight", "Diet & exercise barely work", "Nothing seems to work at all"],
+        scores: [0, 1, 2, 3]
+      },
+      {
+        q: "How is your skin & complexion?",
+        opts: ["Clear and healthy skin", "Occasional breakouts", "Frequent dullness or breakouts", "Yellowish or very dull skin"],
+        scores: [0, 1, 2, 3]
+      },
+      {
+        q: "How often do you consume oily/fried food or alcohol?",
+        opts: ["Rarely or never", "Once a week", "A few times a week", "Daily or almost daily"],
+        scores: [0, 1, 2, 3]
+      }
+    ];
+
+    let currentQ = 0;
+    let totalScore = 0;
+
+    function openQuiz() {
+      currentQ = 0;
+      totalScore = 0;
+      document.getElementById('quizModal').classList.add('active');
+      document.getElementById('scoreResult').classList.remove('show');
+      document.getElementById('quizContent').style.display = 'block';
+      renderQuestion();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('active');
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      document.getElementById('quizProgress').textContent = 'Question ' + (currentQ + 1) + ' of ' + questions.length;
+      document.getElementById('progressFill').style.width = ((currentQ + 1) / questions.length * 100) + '%';
+      document.getElementById('quizQuestion').textContent = q.q;
+      const opts = document.getElementById('quizOptions');
+      opts.innerHTML = '';
+      q.opts.forEach(function(opt, i) {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = opt;
+        btn.onclick = function() { selectOption(i); };
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectOption(index) {
+      const btns = document.querySelectorAll('.quiz-option');
+      btns.forEach(function(b) { b.classList.remove('selected'); });
+      btns[index].classList.add('selected');
+      totalScore += questions[currentQ].scores[index];
+      setTimeout(function() {
+        currentQ++;
+        if (currentQ < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 400);
+    }
+
+    function showResult() {
+      document.getElementById('quizContent').style.display = 'none';
+      const result = document.getElementById('scoreResult');
+      result.classList.add('show');
+      const maxScore = questions.length * 3;
+      const liverScore = Math.round(100 - (totalScore / maxScore) * 100);
+      document.getElementById('scoreNum').textContent = liverScore;
+      let msg = '';
+      if (liverScore >= 80) {
+        msg = 'Your liver health looks good! Keep maintaining your healthy lifestyle.';
+      } else if (liverScore >= 55) {
+        msg = 'Your liver shows some stress. Starting a detox routine now can prevent future issues.';
+      } else if (liverScore >= 30) {
+        msg = 'Your liver needs attention. A structured recovery plan is highly recommended.';
+      } else {
+        msg = 'Your liver is significantly overloaded. Starting the Liverka recovery system as soon as possible is strongly advised.';
+      }
+      document.getElementById('scoreMessage').textContent = msg;
+    }
+
+    document.getElementById('quizModal').addEventListener('click', function(e) {
+      if (e.target === this) closeQuiz();
+    });
+  </script>
+</body>
+</html>
